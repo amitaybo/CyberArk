@@ -1,0 +1,7 @@
+Get-WinEvent -FilterHashtable @{
+    LogName = 'Application'
+    StartTime = (Get-Date).AddHours(-24)
+} | Where-Object {
+    $_.Message -match 'PSMDispatcherUtils|PSMGenericClientWrapper|SideBySide'
+} | Select-Object TimeCreated,ProviderName,Id,Message |
+Format-List
