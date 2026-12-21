@@ -1,0 +1,17 @@
+Import-Module ActiveDirectory
+
+$OU = "OU=Users,DC=clalit,DC=org,DC=il"
+
+$Users = Get-ADUser -SearchBase $OU `
+    -SearchScope Subtree `
+    -Filter "SamAccountName -like '*PIM*'" `
+    -Properties DisplayName, Enabled, LastLogonDate
+
+$Users | Select-Object SamAccountName,
+                       DisplayName,
+                       Enabled,
+                       LastLogonDate,
+                       DistinguishedName |
+    Format-Table -AutoSize
+
+Write-Host "Total users found: $($Users.Count)" -ForegroundColor Green
